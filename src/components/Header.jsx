@@ -1,36 +1,59 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Link } from "react-router";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "../utils/UserContext";
+import { useSelector } from "react-redux";
 
 const Header = () => {
   const [btnName, setBtnName] = useState("Login");
   const logo = new URL("../../assets/app_logo.png", import.meta.url);
   const onlineStatus = useOnlineStatus();
+  const { user } = useContext(UserContext);
+
+  const cartItems = useSelector((store) => store.cart.items);
 
   return (
-    <div className="flex justify-between bg-orange-100 shadow-lg mb-2 font-bold text-lg">
-      <div className="logo-container">
-        <header>
-          <img className="w-40" src={logo.href} alt="App Logo" />
-        </header>
+    <div className="flex justify-between items-center bg-white shadow-md px-8 py-3 sticky top-0 z-50">
+      <div className="flex items-center gap-8">
+        <Link to="/">
+          <img
+            className="w-16 h-16 hover:scale-105 transition-transform"
+            src={logo.href}
+            alt="App Logo"
+          />
+        </Link>
       </div>
       <div>
-        <ul className="flex m-4 p-4 space-x-7 align-items-center">
-          <li>{onlineStatus ? "🟢 Online" : "🔴 Offline"}</li>
-          <li className="font-bold text-lg">
+        <ul className="flex items-center space-x-8">
+          <li className="flex items-center gap-2 text-sm text-gray-600">
+            <span className={onlineStatus ? "text-green-500" : "text-red-500"}>
+              ●
+            </span>
+            {onlineStatus ? "Online" : "Offline"}
+          </li>
+          <li className="text-gray-700 hover:text-swiggy-orange font-medium transition-colors">
             <Link to="/">Home</Link>
           </li>
-          <li className="font-bold text-lg">
+          <li className="text-gray-700 hover:text-swiggy-orange font-medium transition-colors">
             <Link to="/about">About</Link>
           </li>
-          <li className="font-bold text-lg">
-            <Link to="/contact"> Contact</Link>
+          <li className="text-gray-700 hover:text-swiggy-orange font-medium transition-colors">
+            <Link to="/contact">Contact</Link>
           </li>
-          <li className="font-bold text-lg">
-            <Link to="/grocery"> Grocery</Link>
+          <li>
+            <Link
+              to="/cart"
+              className="text-gray-700 hover:text-swiggy-orange font-medium transition-colors"
+            >
+              Cart{cartItems.length > 0 ? ` (${cartItems.length})` : ""}
+            </Link>
           </li>
+          <li className="text-gray-700 hover:text-swiggy-orange font-medium transition-colors">
+            <Link to="/grocery">Grocery</Link>
+          </li>
+          <li className="px-4 font-bold">{user.name}</li>
           <button
-            className="px-4 py-2 bg-green-500 text-white rounded-lg hover:shadow-lg hover:cursor-pointer"
+            className="px-6 py-2 bg-swiggy-orange hover:bg-swiggy-dark-orange text-white rounded-lg font-semibold transition-colors shadow-sm hover:shadow-md"
             onClick={() => {
               btnName === "Login" ? setBtnName("Logout") : setBtnName("Login");
             }}
